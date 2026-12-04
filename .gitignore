@@ -10,3 +10,4 @@ backups/
 *.secret.yaml
 *_CAT1.pdf
 *_CAT1_sources.zip
+!.env.docker.example
