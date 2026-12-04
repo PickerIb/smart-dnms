@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3e9">
+  <title><%= title %> · Smart Diet and Nutrition Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/app.css" rel="stylesheet">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/dashboard" aria-label="SNDMS dashboard">
+        <span class="brand-mark"><i class="bi bi-leaf-fill"></i></span>
+        <span><strong class="brand-title">Smart Diet and Nutrition<br>Management System</strong></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Overview</span></button>
+        <button class="nav-link" data-page="meals"><i class="bi bi-journal-check"></i><span>Meal journal</span></button>
+        <button class="nav-link" data-page="foods"><i class="bi bi-egg-fried"></i><span>Food library</span></button>
+        <button class="nav-link" data-page="plans"><i class="bi bi-calendar-week"></i><span>Meal planner</span></button>
+        <button class="nav-link" data-page="goals"><i class="bi bi-bullseye"></i><span>Nutrition goals</span></button>
+      </nav>
+      <div class="sidebar-label sidebar-label-spaced">YOUR PROGRESS</div>
+      <nav class="side-nav" aria-label="Progress navigation">
+        <button class="nav-link" data-page="water"><i class="bi bi-droplet"></i><span>Water</span></button>
+        <button class="nav-link" data-page="weight"><i class="bi bi-person-standing"></i><span>Weight</span></button>
+        <button class="nav-link" data-page="reports"><i class="bi bi-bar-chart-line"></i><span>Insights & reports</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><i class="bi bi-heart"></i><span>Small steps, steady progress.</span></div>
+        <button class="profile-link" data-page="profile">
+          <span class="avatar"><%= currentUser.name.slice(0, 1).toUpperCase() %></span>
+          <span class="profile-name"><strong><%= currentUser.name %></strong><small>Personal account</small></span>
+          <i class="bi bi-gear"></i>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+        <div class="topbar-copy"><span class="eyebrow">YOUR WELLNESS, AT YOUR PACE</span><strong id="topbarTitle">A little better, every day.</strong></div>
+        <div class="topbar-actions">
+          <span class="today-chip"><i class="bi bi-calendar3"></i><span id="todayLabel"></span></span>
+          <form action="/logout" method="post"><button class="logout-button" type="submit"><i class="bi bi-box-arrow-right"></i><span>Sign out</span></button></form>
+        </div>
+      </header>
+      <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+      <section id="pageContent" class="page-content" aria-live="polite">
+        <div class="page-loading"><span class="spinner-border spinner-border-sm"></span> Loading your wellness data…</div>
+      </section>
+      <footer class="app-footer">Your personal wellness companion <span>·</span> Nutrition targets are personal tracking aids, not medical advice.</footer>
+    </main>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

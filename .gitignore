@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+coverage/
+evidence/
+backups/
+*.secret.yaml
+*_CAT1.pdf
+*_CAT1_sources.zip
